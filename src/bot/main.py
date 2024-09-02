@@ -3,7 +3,7 @@ from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
 from src.bot.handlers import start, help_command, handle_message
 
 def main():
-    updater = Updater("YOUR_TELEGRAM_BOT_TOKEN", use_context=True)
+    updater = Updater("", use_context=True)
     dp = updater.dispatcher
 
     dp.add_handler(CommandHandler("start", start))
