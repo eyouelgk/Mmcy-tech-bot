@@ -1,5 +1,5 @@
 import spacy
-from src.bot.retrieval import retrieve_document
+from retrieval import retrieve_document
 
 #spaCy model
 nlp = spacy.load("en_core_web_sm")
