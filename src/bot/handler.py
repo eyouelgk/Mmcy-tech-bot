@@ -4,24 +4,22 @@ from telegram.ext import CallbackContext
 from nlp import process_message
 
 async def start_command(update: Update, context: CallbackContext) -> None:
-    await update.message.reply_text("Welcome to the Employee Chatbot! Type /help to see available commands.")
+    start_message = "Welcome to the Employee Chatbot! Type /help to see available commands."
+    await update.message.reply_text(start_message)
 
 async def help_command(update: Update, context: CallbackContext) -> None:
-    await update.message.reply_text("You can ask about HR policies, leave management, and more!")
+    help_message = "You can ask about HR policies, leave management, and more!"
+    await update.message.reply_text(help_message)
 
 async def handle_message(update: Update, context: CallbackContext) -> None:
     user_input = update.message.text
     response = process_message(user_input)
-    update.message.reply_text(response)
-
-    # Print to output
-    
-    # print(f'user ({update.message.chat.id}) in {message_type}: "{text}"')
-
-    # response : str = handle_response(text)
-
-    print('Bot:', response)
     await update.message.reply_text(response)
+    # Print to output
+    message_type = update.message.chat.type
+    print(f'user ({update.message.chat.id}) in ({message_type}): "{user_input}"'.encode('ascii', 'ignore').decode())
+    print('Bot:', response)
+
 
 async def error(update: Update, context:CallbackContext):
     print(f'Update {update} caused error {context.error}')

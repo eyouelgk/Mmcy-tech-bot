@@ -1,5 +1,4 @@
 # src/bot/main.py
-
 from telegram.ext import  CommandHandler, MessageHandler, filters, Application
 from handler import start_command, help_command, handle_message, error
 import os
@@ -14,16 +13,12 @@ def main():
     
     app.add_handler(CommandHandler('start', start_command))    
     app.add_handler(CommandHandler('help', help_command))    
-
-    app.add_handler(MessageHandler(filters.TEXT, handle_message))
-
-    app.add_error_handler(error)
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    app.add_error_handler(error) # just outputs errors (for now)
 
     print("polling...")
-    app.run_polling(poll_interval=5)
-    app.add_handler(MessageHandler(filters.text & ~filters.command, handle_message))
+    app.run_polling(poll_interval=3)
 
- 
 
 if __name__ == '__main__':
     main()

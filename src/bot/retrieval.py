@@ -1,7 +1,10 @@
-# src/bot/retrieval.py
 import faiss
 import numpy as np
 from transformers import pipeline
+from sentence_transformers import SentenceTransformer
+
+# Load the SentenceTransformer model for embeddings
+model = SentenceTransformer('all-MiniLM-L6-v2')
 
 # Mock document database
 documents = [
@@ -9,21 +12,21 @@ documents = [
     {"title": "Leave Policy", "content": "Employees are entitled to 20 days of paid leave per year."},
 ]
 
-# Load FAISS index
-index = faiss.IndexFlatL2(768)
-document_embeddings = np.array([np.random.rand(768) for _ in documents])
+# Create embeddings for the documents and add them to the FAISS index
+document_embeddings = np.array([model.encode(doc['content']) for doc in documents])
+index = faiss.IndexFlatL2(document_embeddings.shape[1])
 index.add(document_embeddings)
 
-# Load transformer model for RAG
-rag = pipeline("question-answering")
+# Load the question-answering pipeline
+rag = pipeline("question-answering", model="distilbert/distilbert-base-cased-distilled-squad")
 
 def retrieve_document(query: str) -> str:
-    # Simulate embedding for the query
-    query_embedding = np.random.rand(768).reshape(1, -1)
+    # Encode the query and search in FAISS index
+    query_embedding = model.encode(query).reshape(1, -1)
     D, I = index.search(query_embedding, k=1)
     
-    if D[0][0] < 0.5:  # Example threshold
+    if D[0][0] < 0.5:  # Threshold to determine if the document is relevant
         document = documents[I[0][0]]
         response = rag(question=query, context=document["content"])
         return response["answer"]
-    return None
+    return "I'm not sure how to help with that."
