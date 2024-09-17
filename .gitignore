@@ -1,3 +1,8 @@
 .env
 src/bot/__pycache__/
 data/**.**
+**.ipynb
+.env
+chroma_*
+chroma
+.DS_Store
