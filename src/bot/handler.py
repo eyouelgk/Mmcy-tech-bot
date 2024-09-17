@@ -1,7 +1,7 @@
 # src/bot/handlers.py
 from telegram import Update
 from telegram.ext import CallbackContext
-from nlp import process_message
+from models import process_message
 
 async def start_command(update: Update, context: CallbackContext) -> None:
     start_message = "Welcome to the Employee Chatbot! Type /help to see available commands."

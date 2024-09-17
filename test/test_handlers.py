@@ -1,5 +1,5 @@
 # src/tests/test_handlers.py
-from src.bot.handlers import start, help_command, handle_message
+from src.bot.handler import start, help_command, handle_message
 
 def test_start():
     # Mock update and context
