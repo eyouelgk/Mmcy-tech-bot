@@ -1,30 +1,32 @@
-from langchain_huggingface import HuggingFaceEndpoint, HuggingFaceEmbeddings
-from langchain.chains.combine_documents import create_stuff_documents_chain
-from langchain.chains import create_retrieval_chain
+from langchain_huggingface import HuggingFaceEmbeddings #,HuggingFaceEndpoint
+from langchain_cohere import ChatCohere
 from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
 import os
 
 # Load variables from .env file
+
 load_dotenv()
-HUGGINGFACE_HUB_TOKEN = os.getenv('HUGGINGFACE_HUB_TOKEN')
-repo_id = os.getenv('LLM_REPO')
+CHROMA_PATH = os.getenv('CHROMA_PATH')
+COHERE_API_KEY = os.getenv("COHERE_API_KEY")
+# HUGGINGFACE_HUB_TOKEN = os.getenv('HUGGINGFACE_HUB_TOKEN')
+# repo_id = os.getenv('LLM_REPO') # huggingface repo id
 
 # Initialize large language model and embedding model
-llm = HuggingFaceEndpoint( repo_id=repo_id, huggingfacehub_api_token=HUGGINGFACE_HUB_TOKEN)
-embedding_function = HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2") 
 
-# Initialize vector store and retriever
-vectorstore = Chroma(embedding_function=embedding_function,persist_directory = "./chroma_db")
-retriever = vectorstore.as_retriever()
+model = ChatCohere(model="command-r-plus", cohere_api_key=COHERE_API_KEY)
+embedding_function = HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2") 
+# llm = HuggingFaceEndpoint(repo_id=repo_id, huggingfacehub_api_token=HUGGINGFACE_HUB_TOKEN)
+
+# Initialize vector store 
+vectorstore = Chroma(embedding_function=embedding_function,persist_directory = CHROMA_PATH)
 
 system_prompt = (
-    "You are an assistant for question-answering tasks. "
-    "Use the following pieces of retrieved context to answer "
-    "the question. If you don't know the answer, say that you "
-    "don't know. Use three sentences maximum and keep the "
-    "answer concise."
+    "You are an assistant designed to assist users by providing information based on the context provided."
+    "If you don't know the answer, politetly inform that you do not have the information and refer them to People Operations"
+    "You must not guess, provide information that is not explicitly mentioned, hallucinate or create answers ."
+    "Give only the answer, and keep it concise."
     "\n\n"
     "{context}"
 )
@@ -35,10 +37,9 @@ prompt = ChatPromptTemplate.from_messages(
     ]
 )
 
-qa_chain = create_stuff_documents_chain(llm, prompt)
-chain = create_retrieval_chain(retriever, qa_chain)
-
+chain = prompt | model 
 
 def process_message(query):
-    response = chain.invoke({"input": query})
-    return response['answer']
+    docs = vectorstore.similarity_search(query)
+    response = chain.invoke({'context': docs,'input': query})
+    return response.content
