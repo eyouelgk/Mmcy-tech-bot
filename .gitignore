@@ -2,7 +2,7 @@
 src/bot/__pycache__/
 data/**.**
 **.ipynb
-.env
+.venv
 chroma_*
 chroma
 .DS_Store
