@@ -1,6 +1,8 @@
 from langchain_huggingface import HuggingFaceEmbeddings #,HuggingFaceEndpoint
 from langchain_cohere import ChatCohere
 from langchain_chroma import Chroma
+from langchain_core.runnables import RunnablePassthrough
+from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
 import os
@@ -21,6 +23,7 @@ embedding_function = HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2")
 
 # Initialize vector store 
 vectorstore = Chroma(embedding_function=embedding_function,persist_directory = CHROMA_PATH)
+retriever = vectorstore.as_retriever()
 
 system_prompt = (
     "You are an assistant designed to assist users by providing information based on the context provided."
@@ -37,9 +40,13 @@ prompt = ChatPromptTemplate.from_messages(
     ]
 )
 
-chain = prompt | model 
+chain = (
+    {'context': retriever, 'input': RunnablePassthrough()}
+    | prompt
+    | model
+    | StrOutputParser()
+)
 
 def process_message(query):
-    docs = vectorstore.similarity_search(query)
-    response = chain.invoke({'context': docs,'input': query})
-    return response.content
+    response = chain.invoke(query)
+    return response
