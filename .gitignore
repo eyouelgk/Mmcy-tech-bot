@@ -6,3 +6,4 @@ data/**.**
 chroma_*
 chroma
 .DS_Store
+config.ini
