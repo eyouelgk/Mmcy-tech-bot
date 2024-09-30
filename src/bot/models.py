@@ -4,13 +4,14 @@ from langchain_chroma import Chroma
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
+from create_database import generate_data_store
 from dotenv import load_dotenv
 import os
 
 # Load variables from .env file
-
+generate_data_store()
 load_dotenv()
-CHROMA_PATH = os.getenv('CHROMA_PATH')
+CHROMA_PATH = "./chroma_db"
 COHERE_API_KEY = os.getenv("COHERE_API_KEY")
 # HUGGINGFACE_HUB_TOKEN = os.getenv('HUGGINGFACE_HUB_TOKEN')
 # repo_id = os.getenv('LLM_REPO') # huggingface repo id
