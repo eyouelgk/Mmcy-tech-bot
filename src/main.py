@@ -1,4 +1,3 @@
-# src/bot/main.py
 from telegram.ext import  CommandHandler, MessageHandler, filters, Application
 from handler import start_command, help_command, handle_message, error
 import os
