@@ -1,6 +1,7 @@
 .env
 src/bot/__pycache__/
-data/**.**
+data/*
+!data/.gitkeep
 **.ipynb
 .venv
 chroma_*

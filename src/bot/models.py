@@ -1,5 +1,5 @@
-from langchain_huggingface import HuggingFaceEmbeddings #,HuggingFaceEndpoint
-from langchain_cohere import ChatCohere
+# from langchain_huggingface import HuggingFaceEmbeddings #,HuggingFaceEndpoint
+from langchain_cohere import ChatCohere, CohereEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
@@ -19,7 +19,9 @@ COHERE_API_KEY = os.getenv("COHERE_API_KEY")
 # Initialize large language model and embedding model
 
 model = ChatCohere(model="command-r-plus", cohere_api_key=COHERE_API_KEY)
-embedding_function = HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2") 
+embedding_function = CohereEmbeddings(
+    model="embed-english-v3.0",
+)#HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2") 
 # llm = HuggingFaceEndpoint(repo_id=repo_id, huggingfacehub_api_token=HUGGINGFACE_HUB_TOKEN)
 
 # Initialize vector store 
@@ -27,10 +29,9 @@ vectorstore = Chroma(embedding_function=embedding_function,persist_directory = C
 retriever = vectorstore.as_retriever()
 
 system_prompt = (
-    "You are an assistant designed to assist users by providing information based on the context provided."
-    "If you don't know the answer, politetly inform that you do not have the information and refer them to People Operations"
+    "You are an assistant designed to assist users by providing information, if possible based on the context provided."
     "You must not guess, provide information that is not explicitly mentioned, hallucinate or create answers ."
-    "Give only the answer, and keep it concise."
+    "Keep it concise."
     "\n\n"
     "{context}"
 )
