@@ -2,26 +2,53 @@
 # Telegram Employee Chatbot
 
 ## Overview
-This is a Telegram bot designed to assist employees with HR policies, leave management, employee benefits, and other common inquiries. It uses the `python-telegram-bot` library, `spaCy` for NLP, `FAISS` for document retrieval, and a transformer model for understanding complex language tasks.
+
+This is a Telegram bot designed to assist employees by giving information about HR policies.
+It uses the `python-telegram-bot` library to construct the telegram bot, `chromadb` as a vector database and retriever, `LangChain` to build the application, and `Cohere` as the provider for Chat and Embedding models.
 
 ## Features
-- Handles employee-specific queries.
-- Retrieves documents and information using Retrieval-Augmented Generation (RAG).
-- Uses Docker for containerization and CI/CD pipelines for automated deployment.
+
+- Handles knowledge-base-specific queries.
+- Stores knowledge in the form of a vector store for efficient and quick similarity search through vast amount of data.
+- Retrieves documents and information for use of the Chat Model using Retrieval-Augmented Generation (RAG).
+- Makes use of the latest generation of Chat Models by the likes of OpenAI, Meta, Anthropic and Cohere to provide natural and easily understandable responses.
 
 ## Setup Instructions
+
 1. Clone the repository.
-2. Set up a virtual environment.
-3. Install dependencies using `pip install -r requirements.txt`.
-4. Configure environment variables in `config/secrets.yaml`.
-5. Run the bot using `python src/bot/main.py`.
+
+2. Set up a virtual environment (`.venv`).
+
+3. Install dependencies using `pip`
+
+```
+pip install -r requirements.txt
+```
+
+
+4. Configure environment variables in `.env`.  Save the `Cohere` API key as `COHERE_API_KEY` and the `Telegram` API token as `TOKEN`. They can be acquired at the account dashboard in the `Cohere` website and in `Telegram Botfather`, respectively.
+   
+```
+COHERE_API_KEY = <Cohere API key>
+TOKEN = <Bot API Token from Botfather>
+```
+
+5. Copy all the PDF files that contain the information to be used by the bot into the `data/` folder.
+
+6. Run the bot
+
+```  
+python src/main.py
+```
+
+Rerun the bot whenever there is change to the contents of `data/` folder.
 
 ## Folder Structure
+
 - `src/`: Core application code.
-- `data/`: Data files for NLP and document retrieval.
-- `config/`: Configuration files for the bot.
-- `scripts/`: Utility scripts for testing and deployment.
+- `data/`: Data files in PDF format to be used as knowledge base.
 
-## Deployment
-The bot is Dockerized for consistent deployment across environments. Use `docker-compose up` to start the bot in a containerized environment.
 
+## Application Architecture
+
+![architecture](https://github.com/user-attachments/assets/98f83ed9-2112-4875-8746-42a165a3b316)
