@@ -1,9 +1,10 @@
 .env
-src/bot/__pycache__/
-data/**.**
-**.ipynb
+env
 .venv
+venv
+__pycache__
+data/*
+!data/.gitkeep
 chroma_*
 chroma
-.DS_Store
-config.ini
+.log
