@@ -1,4 +1,3 @@
-# from langchain_huggingface import HuggingFaceEmbeddings #,HuggingFaceEndpoint
 from langchain_cohere import ChatCohere, CohereEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.runnables import RunnablePassthrough
@@ -13,16 +12,10 @@ generate_data_store()
 load_dotenv()
 CHROMA_PATH = "./chroma_db"
 COHERE_API_KEY = os.getenv("COHERE_API_KEY")
-# HUGGINGFACE_HUB_TOKEN = os.getenv('HUGGINGFACE_HUB_TOKEN')
-# repo_id = ""  # huggingface repo id
 
 # Initialize large language model and embedding model
-
 model = ChatCohere(model="command-r-plus", cohere_api_key=COHERE_API_KEY)
-embedding_function = CohereEmbeddings(
-    model="embed-english-v3.0",
-)#HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2") 
-# llm = HuggingFaceEndpoint(repo_id=repo_id, huggingfacehub_api_token=HUGGINGFACE_HUB_TOKEN)
+embedding_function = CohereEmbeddings(model="embed-english-v3.0")
 
 # Initialize vector store 
 vectorstore = Chroma(embedding_function=embedding_function,persist_directory = CHROMA_PATH)

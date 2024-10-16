@@ -1,4 +1,4 @@
-# from langchain_huggingface import HuggingFaceEmbeddings
+
 from langchain_cohere import CohereEmbeddings
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
@@ -12,9 +12,7 @@ load_dotenv()
 
 CHROMA_PATH = "./chroma_db"
 DATA_PATH = "data/"
-embedding_function = CohereEmbeddings(
-    model="embed-english-v3.0",
-)#HuggingFaceEmbeddings(model_name= "all-MiniLM-L6-v2") 
+embedding_function = CohereEmbeddings(model="embed-english-v3.0")
 
 
 def main():

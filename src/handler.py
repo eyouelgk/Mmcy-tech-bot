@@ -1,4 +1,3 @@
-# src/bot/handlers.py
 from telegram import Update
 from telegram.ext import CallbackContext
 from models import process_message
